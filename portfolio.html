@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Carlosho | Full Stack Developer</title>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --bg3: #1e1a17;
+    --accent: #f97316;
+    --accent2: #fbbf24;
+    --grad: linear-gradient(135deg, #f97316, #fbbf24);
+    --text: #f1f0ee;
+    --muted: #a8a29e;
+    --border: #ffffff12;
+    --card: #161412;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* CANVAS BG */
+  #canvas-bg { position: fixed; top:0; left:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.35; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: #0d0d0dbb; backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2.5rem; transition: padding .3s;
+  }
+  nav.scrolled { padding: .7rem 2.5rem; }
+  .logo {
+    font-weight: 900; font-size: 1.2rem;
+    background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: .88rem;
+    position: relative; padding-bottom: 2px; transition: color .2s;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:0; left:0; width:0; height:1.5px;
+    background: var(--grad); transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 6rem 2rem 4rem; position: relative; z-index: 1;
+  }
+  .hero-inner { text-align: center; max-width: 760px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    padding: .4rem 1.1rem; border-radius: 999px;
+    background: #f9731618; border: 1px solid #f9731644;
+    font-size: .8rem; color: #fdba74; margin-bottom: 2rem; letter-spacing: .04em;
+    animation: fadeDown .7s ease both;
+  }
+  .badge-dot { width:7px; height:7px; border-radius:50%; background:#f97316; animation: pulse 1.5s infinite; }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 900; line-height: 1.05;
+    margin-bottom: 1.2rem; animation: fadeUp .8s .1s ease both;
+  }
+  .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero h1 .outline {
+    -webkit-text-stroke: 2px #f97316; -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .hero-sub {
+    color: var(--muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 2.5rem;
+    animation: fadeUp .8s .2s ease both;
+  }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp .8s .3s ease both; }
+  .btn-primary {
+    padding: .8rem 2rem; border-radius: 8px; font-weight: 700; font-size: .95rem;
+    background: var(--grad); color: #0d0d0d; border: none; cursor: pointer; text-decoration: none;
+    position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 0 #f9731600;
+  }
+  .btn-primary::after { content:''; position:absolute; inset:0; background:#fff2; opacity:0; transition: opacity .2s; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px #f9731644; }
+  .btn-primary:hover::after { opacity:1; }
+  .btn-outline {
+    padding: .8rem 2rem; border-radius: 8px; font-weight: 700; font-size: .95rem;
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+    cursor: pointer; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .btn-outline:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px #f9731622; }
+  .hero-scroll { margin-top: 4rem; display:flex; flex-direction:column; align-items:center; gap:.5rem; animation: fadeUp .8s .5s ease both; }
+  .scroll-line { width:1px; height:50px; background: linear-gradient(to bottom, var(--accent), transparent); animation: grow 1.5s ease infinite; }
+  .scroll-txt { font-size:.72rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; }
+
+  /* COUNTER STRIP */
+  .strip {
+    position:relative; z-index:1;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    display:flex; justify-content:center; gap:0; overflow:hidden;
+  }
+  .strip-item {
+    flex:1; max-width:220px; padding:2rem 1.5rem; text-align:center;
+    border-right:1px solid var(--border);
+    position:relative; overflow:hidden;
+    transition: background .3s;
+  }
+  .strip-item:last-child { border-right:none; }
+  .strip-item:hover { background:#f9731608; }
+  .strip-num { font-size:2.2rem; font-weight:900; background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; line-height:1; }
+  .strip-label { font-size:.8rem; color:var(--muted); margin-top:.3rem; }
+
+  /* SECTION */
+  .section-wrap { position:relative; z-index:1; padding:5rem 2rem; max-width:1000px; margin:0 auto; }
+  .section-tag { font-size:.75rem; color:var(--accent); text-transform:uppercase; letter-spacing:.12em; margin-bottom:.4rem; }
+  .section-title { font-size:clamp(1.7rem,3vw,2.4rem); font-weight:900; margin-bottom:.8rem; }
+  .divider { height:1px; background:linear-gradient(to right, var(--accent), transparent); margin:.8rem 0 3rem; width:80px; }
+
+  /* REVEAL */
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ABOUT */
+  .about-grid { display:grid; grid-template-columns:1fr 2fr; gap:3rem; align-items:center; }
+  .avatar-wrap { position:relative; width:fit-content; margin:0 auto; }
+  .avatar {
+    width:180px; height:180px; border-radius:50%; background:var(--bg3);
+    display:flex; align-items:center; justify-content:center; font-size:4.5rem;
+    position:relative; z-index:1;
+    box-shadow: 0 0 0 3px var(--accent), 0 0 40px #f9731630;
+    animation: avatarFloat 4s ease-in-out infinite;
+  }
+  .avatar-ring {
+    position:absolute; inset:-12px; border-radius:50%;
+    border:1px dashed #f9731644; animation:spin 12s linear infinite;
+  }
+  .about-text p { color:var(--muted); line-height:1.85; margin-bottom:1rem; font-size:.95rem; }
+  .about-text strong { color:var(--text); }
+
+  /* SKILLS */
+  .skills-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:.9rem; }
+  .skill-card {
+    background:var(--card); border:1px solid var(--border); border-radius:12px;
+    padding:1.1rem .8rem; text-align:center;
+    transition:border-color .25s, transform .25s, box-shadow .25s;
+    cursor:default;
+  }
+  .skill-card:hover {
+    border-color:var(--accent); transform:translateY(-6px) scale(1.04);
+    box-shadow:0 12px 30px #f9731622;
+  }
+  .skill-icon { width:42px; height:42px; margin:0 auto .5rem; display:flex; align-items:center; justify-content:center; transition:transform .2s, filter .2s; }
+  .skill-icon svg { width:100%; height:100%; }
+  .skill-card:hover .skill-icon { transform:scale(1.15); filter:drop-shadow(0 0 6px #f9731699); }
+  .skill-name { font-size:.72rem; color:var(--muted); }
+
+  /* TIMELINE */
+  .timeline { display:flex; flex-direction:column; position:relative; }
+  .timeline::before {
+    content:''; position:absolute; left:8px; top:8px; bottom:8px; width:2px;
+    background:linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .tl-item {
+    padding:0 0 2.5rem 2.5rem; position:relative;
+    transition: opacity .3s;
+  }
+  .tl-item:last-child { padding-bottom:0; }
+  .tl-item::before {
+    content:''; position:absolute; left:2px; top:6px; width:14px; height:14px;
+    border-radius:50%; background:var(--accent); border:3px solid var(--bg);
+    box-shadow:0 0 10px var(--accent); z-index:1;
+    transition: transform .25s;
+  }
+  .tl-item:hover::before { transform:scale(1.4); }
+  .tl-period { font-size:.75rem; color:var(--accent); letter-spacing:.05em; margin-bottom:.3rem; text-transform:uppercase; }
+  .tl-title { font-weight:800; font-size:1.05rem; margin-bottom:.15rem; }
+  .tl-company { color:var(--accent2); font-size:.85rem; margin-bottom:.6rem; }
+  .tl-desc { color:var(--muted); font-size:.88rem; line-height:1.75; margin-bottom:.8rem; }
+  .tl-desc strong { color:var(--text); }
+  .tags { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .tag {
+    font-size:.68rem; padding:.18rem .55rem; border-radius:999px;
+    background:#f9731615; color:#fdba74; border:1px solid #f9731630;
+    transition: background .2s, transform .2s;
+  }
+  .tag:hover { background:#f9731630; transform:scale(1.05); }
+
+  /* PROJECTS */
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:1.5rem; }
+  .project-card {
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:1.6rem; position:relative; overflow:hidden;
+    transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .project-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:var(--grad); transform:scaleX(0); transform-origin:left;
+    transition:transform .3s;
+  }
+  .project-card:hover { border-color:var(--accent); transform:translateY(-6px); box-shadow:0 20px 40px #0007; }
+  .project-card:hover::before { transform:scaleX(1); }
+  .project-emoji { font-size:2.2rem; margin-bottom:1rem; }
+  .project-title { font-weight:800; font-size:1.05rem; margin-bottom:.3rem; }
+  .proj-badge {
+    display:inline-block; font-size:.68rem; padding:.15rem .5rem; border-radius:999px;
+    margin-bottom:.6rem;
+  }
+  .proj-badge.done { background:#22c55e18; color:#86efac; border:1px solid #22c55e33; }
+  .proj-badge.wip { background:#f9731618; color:#fdba74; border:1px solid #f9731633; }
+  .project-desc { color:var(--muted); font-size:.88rem; line-height:1.65; margin-bottom:1rem; }
+
+  /* CONTACT */
+  .contact-box {
+    background:var(--bg3); border:1px solid var(--border); border-radius:20px;
+    padding:3.5rem; text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-box::before {
+    content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+    width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, #f9731618 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .contact-box h3 { font-size:1.8rem; font-weight:900; margin-bottom:.75rem; }
+  .contact-box p { color:var(--muted); margin-bottom:2rem; font-size:1rem; }
+  .social-links { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .social-btn {
+    display:flex; align-items:center; gap:.5rem;
+    padding:.7rem 1.4rem; border-radius:10px;
+    background:#ffffff08; border:1px solid var(--border);
+    color:var(--text); text-decoration:none; font-size:.88rem; font-weight:600;
+    transition:border-color .2s, transform .2s, background .2s, box-shadow .2s;
+  }
+  .social-btn:hover { border-color:var(--accent); background:#f9731610; transform:translateY(-3px); box-shadow:0 8px 20px #f9731622; }
+
+  footer { position:relative; z-index:1; text-align:center; padding:2rem; color:var(--muted); font-size:.8rem; border-top:1px solid var(--border); }
+  footer span { background:var(--grad); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:700; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 #f9731666}50%{box-shadow:0 0 0 6px #f9731600} }
+  @keyframes spin { to{transform:rotate(360deg)} }
+  @keyframes grow { 0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.5);opacity:.4} }
+  @keyframes avatarFloat { 0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)} }
+
+  @media(max-width:640px){
+    .about-grid{grid-template-columns:1fr;text-align:center}
+    .avatar{margin:0 auto}
+    nav{padding:.9rem 1.2rem}
+    .nav-links{gap:1.2rem}
+    .nav-links a{font-size:.78rem}
+    .strip{flex-wrap:wrap}
+    .strip-item{min-width:50%;border-right:none;border-bottom:1px solid var(--border)}
+    .timeline::before{left:6px}
+    .tl-item{padding-left:2rem}
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas-bg"></canvas>
+
+<nav id="nav">
+  <div class="logo">&lt;Carlosho /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>Disponível para novos projetos</div>
+    <h1>Full Stack<br/><span class="grad">Developer</span></h1>
+    <p class="hero-sub">Construo interfaces modernas e sistemas robustos —<br/>do backend ao frontend. +5 anos de experiência.</p>
+    <div class="hero-btns">
+      <a href="#projetos" class="btn-primary">Ver projetos</a>
+      <a href="#contato" class="btn-outline">Entrar em contato</a>
+    </div>
+    <div class="hero-scroll">
+      <span class="scroll-txt">scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item reveal">
+    <div class="strip-num" data-target="5">0</div>
+    <div class="strip-label">Anos de experiência</div>
+  </div>
+  <div class="strip-item reveal">
+    <div class="strip-num" data-target="20">0</div>
+    <div class="strip-label">Tecnologias dominadas</div>
+  </div>
+  <div class="strip-item reveal">
+    <div class="strip-num" data-target="3">0</div>
+    <div class="strip-label">Empresas</div>
+  </div>
+  <div class="strip-item reveal">
+    <div class="strip-num" data-target="10">0</div>
+    <div class="strip-label">Projetos entregues</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div class="section-wrap" id="sobre">
+  <div class="section-tag reveal">// sobre mim</div>
+  <h2 class="section-title reveal">Quem sou eu</h2>
+  <div class="divider reveal"></div>
+  <div class="about-grid reveal">
+    <div class="avatar-wrap">
+      <div class="avatar">👨‍💻</div>
+      <div class="avatar-ring"></div>
+    </div>
+    <div class="about-text">
+      <p>Olá! Sou <strong>Carlosho</strong>, desenvolvedor Full Stack com mais de <strong>5 anos de experiência</strong> em sistemas empresariais, aplicativos mobile e arquitetura de software.</p>
+      <p>Trabalhei com stacks que vão de <strong>Java 1.6 a Java 21</strong>, passando por Spring Boot, Android nativo, React, Angular e muito mais — sempre buscando equilíbrio entre robustez técnica e boa experiência de usuário.</p>
+      <p>Formado em <strong>Sistemas para Internet</strong>, com pós-graduação no IFPR. Baseado em <strong>Paranavaí, PR</strong> 📍 — disponível para trabalho remoto.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="section-tag reveal">// habilidades</div>
+  <h2 class="section-title reveal">Stack técnico</h2>
+  <div class="divider reveal"></div>
+  <div class="skills-grid reveal">
+    <!-- Java -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.386-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0 .002.359-.327.468-.617z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.206 34.211c-20.08 15.862-4.583 24.916-.006 35.234-11.711-10.557-20.291-19.865-14.532-28.512C58.169 28.immediate 89.718 20.536 76.491 1.587z"/><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg></div><div class="skill-name">Java 8–21</div></div>
+    <!-- Spring -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#6DB33F" d="M116.452 6.643a59.104 59.104 0 01-6.837 12.136C100.939 5.695 83.89 0 65.026 0 29.678 0 .736 28.942.736 64.29c0 35.347 28.942 64.29 64.29 64.29 35.347 0 64.29-28.943 64.29-64.29 0-21.758-10.846-40.974-27.474-52.877l14.61-4.77zM65.026 120.206c-30.878 0-55.916-25.038-55.916-55.916S34.148 8.374 65.026 8.374c18.377 0 34.671 8.624 45.132 22.031L64.29 45.219l-5.58-9.67-8.23 4.75 5.58 9.666-16.285 9.4 4.186 7.25 16.287-9.4 5.58 9.668 8.229-4.75-5.578-9.666 45.832-26.467c3.35 6.108 5.31 13.1 5.31 20.55 0 30.877-25.038 55.915-55.916 55.915z"/></svg></div><div class="skill-name">Spring Boot</div></div>
+    <!-- React -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><g fill="#61DAFB"><circle cx="64" cy="64" r="11.4"/><path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7.1 0 16-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.7 3.3-3.4 6.6-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2.1 2.3-4.2 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.2 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2.1-2.3 4.2-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2-2.2-4.1-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.4 6.4-2.1 1.6 5 3.6 10.3 6 15.6-2.4 5.3-4.5 10.5-6 15.5C15.3 75.6 7 70.5 7 64zm28.5 49.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zM96.3 93c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9.5-13.9c-2 .8-4.2 1.4-6.4 2.1-1.6-5-3.6-10.3-6-15.6 2.4-5.3 4.5-10.5 6-15.5 13.8 4 22.1 9.1 22.1 15.5 0 4.7-5.8 9.7-15.7 13.5z"/></g></svg></div><div class="skill-name">React</div></div>
+    <!-- Angular -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#DD0031" d="M63.81 2.294L5.885 23.463l9.079 78.588L63.81 128l48.846-25.949 9.079-78.588z"/><path fill="#C3002F" d="M63.81 2.294v125.67l48.846-25.949 9.079-78.588z"/><path fill="#fff" d="M63.81 19.582L24.368 99.229h14.857l7.83-19.556h33.437l7.83 19.556h14.857L63.81 19.582zm0 25.475l12.226 30.51H51.584l12.226-30.51z"/></svg></div><div class="skill-name">Angular 17</div></div>
+    <!-- Next.js -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path d="M64 0C28.7 0 0 28.7 0 64s28.7 64 64 64c11.2 0 21.7-2.9 30.8-7.9L48.4 55.3v36.6H35.1V41.5h26.7L96.9 100c-8.6 4.8-18.6 7.6-29.3 7.6-30.8 0-55.7-24.4-55.7-55.2s24.9-55.2 55.7-55.2c14 0 26.8 5.1 36.7 13.5l-9.9 9.9C87.4 13 76.2 8.5 64 8.5 36.1 8.5 13.2 31.4 13.2 64c0 32.6 22.9 55.5 50.8 55.5 21 0 39.1-12.7 47.4-31L93.3 64.5l-.1-.2V32.6H106v34.3c0 23.5-17.3 43.3-40.2 46.5L64 128c35.3 0 64-28.7 64-64S99.3 0 64 0z" fill="#fff"/></svg></div><div class="skill-name">Next.js 14</div></div>
+    <!-- Tailwind -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.652C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.652-6.27-6.375-13.531-13.746-29.394-13.746zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.652 6.274 6.375 13.536 13.746 29.395 13.746 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.652C55.128 71.371 47.868 64 32.004 64z" fill="#38BDF8"/></svg></div><div class="skill-name">Tailwind CSS</div></div>
+    <!-- TypeScript -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#3178C6" d="M2 63.91v62.5h125v-125H2zm100.73-5a15.56 15.56 0 017.82 4.5 20.58 20.58 0 013 4c0 .16-5.4 3.81-8.69 5.85-.12.08-.6-.44-1.13-1.23a7.09 7.09 0 00-5.87-3.53c-3.79-.26-6.23 1.73-6.21 5a4.58 4.58 0 00.54 2.34c.83 1.73 2.38 2.76 7.24 4.86 8.95 3.85 12.78 6.39 15.16 10 2.66 4 3.25 10.46 1.45 15.24-2 5.2-6.9 8.73-13.83 9.9a38.32 38.32 0 01-9.52-.1 23 23 0 01-12.72-6.63c-1.15-1.27-3.39-4.58-3.25-4.82a9.34 9.34 0 011.15-.73l4.6-2.64 3.59-2.08.75 1.11a16.78 16.78 0 004.74 4.54c4 2.1 9.46 1.81 12.16-.62a5.43 5.43 0 00.69-6.92c-1-1.39-3-2.56-8.59-5-6.45-2.78-9.23-4.5-11.77-7.24a16.48 16.48 0 01-3.43-6.25 25 25 0 01-.22-8c1.33-6.23 6-10.58 12.82-11.87a31.66 31.66 0 019.49.26zm-29.34 5.24v5.12H57.16v46.23H45.65V69.26H29.38v-5a49.19 49.19 0 01.14-5.16c.06-.08 10-.12 22-.1h21.81z"/></svg></div><div class="skill-name">TypeScript</div></div>
+    <!-- Android -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#97C84E" d="M43.58 47.6H84.4a2.5 2.5 0 012.5 2.5v35.29a2.5 2.5 0 01-2.5 2.5H43.58a2.5 2.5 0 01-2.5-2.5V50.1a2.5 2.5 0 012.5-2.5zm-15.31 2.81a5.14 5.14 0 015.14 5.14v21.9a5.14 5.14 0 01-10.28 0v-21.9a5.14 5.14 0 015.14-5.14zm63.46 0a5.14 5.14 0 015.14 5.14v21.9a5.14 5.14 0 01-10.28 0v-21.9a5.14 5.14 0 015.14-5.14zm-52.22-5.5l4.56-8.79a.93.93 0 011.26-.38.94.94 0 01.37 1.27l-4.6 8.87zM88.55 36l4.6 8.87a.93.93 0 01-.37 1.27.93.93 0 01-1.26-.38L87 36.97zM57.41 90.4v10.45a5.14 5.14 0 01-10.28 0V90.4zm23.46 0v10.45a5.14 5.14 0 01-10.28 0V90.4zM64 19.41a25.73 25.73 0 0122.17 12.7H41.83A25.73 25.73 0 0164 19.41zm-7.88 8a2.66 2.66 0 102.66 2.66 2.66 2.66 0 00-2.66-2.66zm15.76 0a2.66 2.66 0 102.66 2.66 2.66 2.66 0 00-2.66-2.66z"/></svg></div><div class="skill-name">Android Nativo</div></div>
+    <!-- Ionic -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="26.9" fill="#4D8FC4"/><path fill="#4D8FC4" d="M64 14.3C36.6 14.3 14.3 36.6 14.3 64S36.6 113.7 64 113.7 113.7 91.4 113.7 64 91.4 14.3 64 14.3zm0 91.1c-22.8 0-41.4-18.6-41.4-41.4S41.2 22.6 64 22.6s41.4 18.6 41.4 41.4S86.8 105.4 64 105.4z" opacity=".4"/><circle cx="99.7" cy="27" r="7.1" fill="#4D8FC4"/></svg></div><div class="skill-name">Ionic</div></div>
+    <!-- PostgreSQL -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#336791" d="M93.809 92.112c.785-6.533.55-7.492 5.416-6.433l1.235.108c3.742.17 8.637-.602 11.513-1.938 6.191-2.873 9.861-7.668 3.758-6.409-13.924 2.873-14.881-1.842-14.881-1.842 14.703-21.815 20.849-49.508 15.543-56.287-14.47-18.489-39.517-9.746-39.936-9.52l-.134.025c-2.751-.571-5.83-.912-9.283-.971-6.292-.103-11.06 1.652-14.7 4.402 0 0-44.683-18.409-42.604 23.151.442 8.841 12.672 66.898 27.26 49.362 5.332-6.412 10.484-11.834 10.484-11.834 2.558 1.699 5.622 2.567 8.834 2.255l.249-.212c-.078.796-.044 1.575.099 2.497-3.757 4.199-2.653 4.936-10.166 6.482-7.602 1.566-3.136 4.355-.22 5.084 3.535.884 11.712 2.136 17.238-5.598l-.22.882c1.474 1.18 1.375 8.477 1.583 13.69.209 5.214.558 10.079 1.621 12.948 1.063 2.868 2.317 10.256 12.191 8.14 8.252-1.764 14.561-4.309 15.136-27.985"/></svg></div><div class="skill-name">PostgreSQL</div></div>
+    <!-- Oracle -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#F80000" d="M64 16C37.49 16 16 37.49 16 64s21.49 48 48 48 48-21.49 48-48S90.51 16 64 16zm0 16c17.67 0 32 14.33 32 32S81.67 96 64 96 32 81.67 32 64s14.33-32 32-32z"/></svg></div><div class="skill-name">Oracle DB</div></div>
+    <!-- Docker -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#2496ED" d="M124.8 52.1c-2.9-2-9.9-2.8-15.2-1.7-.6-5.2-3.5-9.7-8.8-13.8l-3-2-2 3c-2.6 3.9-3.3 10.4-3 14.5-1.4-.8-3.8-1.8-5.3-2.7-1.7-1-3.4-1.4-5.1-1.4H5.2l-.4 1.9C3.6 57 3.9 67.7 9.6 75.8c-3.5 1.9-9 2.4-12 2.4H.6l-.6 8.6 1.2.1c4.8.3 12.8-.4 19.5-4.7 6 4.3 13.8 6.2 24.1 6.2 22.8 0 43-13.3 52.2-36.6 6.1.3 12.2-1.4 15.3-6.7l.8-1.4-8.3-5.6z"/><path fill="#2496ED" d="M27 48.6h9.9v9.9H27zm11.4 0h9.9v9.9h-9.9zm11.4 0H69.6v9.9H49.8zm11.4 0h9.9v9.9h-9.9zM27 37.3h9.9v9.9H27zm11.4 0h9.9v9.9h-9.9zm11.4 0h9.9v9.9h-9.9zm11.4 0h9.9v9.9h-9.9zm11.3 0h9.9v9.9h-9.9zM49.8 26h9.9v9.9h-9.9zm11.4 0h9.9v9.9h-9.9z"/></svg></div><div class="skill-name">Docker</div></div>
+    <!-- Linux -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#eee" d="M64.4 12.4c-18.8 0-34 20.3-34 45.3 0 11.5 3 22 8 30L64 128l25.6-40.3c5-8 8-18.5 8-30 0-25-15.3-45.3-33.2-45.3z"/><path fill="#333" d="M64.4 18c-15.5 0-28 17.7-28 39.7 0 10 2.5 19.2 6.7 26.3L64 118.2l20.9-34.2c4.2-7.1 6.7-16.3 6.7-26.3 0-22-12.5-39.7-27.2-39.7z"/><path fill="#eee" d="M52 64.5c0-1.8 1.2-3.2 2.8-3.2S57.6 62.7 57.6 64.5 56.4 67.7 54.8 67.7 52 66.3 52 64.5zm20.4 0c0-1.8 1.2-3.2 2.8-3.2s2.8 1.4 2.8 3.2-1.2 3.2-2.8 3.2-2.8-1.4-2.8-3.2z"/></svg></div><div class="skill-name">Linux Server</div></div>
+    <!-- REST API -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="12" fill="#f97316"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="22" font-weight="800" font-family="monospace">API</text></svg></div><div class="skill-name">REST APIs</div></div>
+    <!-- Microserviços -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><circle cx="64" cy="24" r="14" fill="#f97316"/><circle cx="24" cy="88" r="14" fill="#f97316"/><circle cx="104" cy="88" r="14" fill="#f97316"/><line x1="64" y1="38" x2="24" y2="74" stroke="#f97316" stroke-width="4"/><line x1="64" y1="38" x2="104" y2="74" stroke="#f97316" stroke-width="4"/><line x1="38" y1="88" x2="90" y2="88" stroke="#f97316" stroke-width="4"/></svg></div><div class="skill-name">Microserviços</div></div>
+    <!-- SQL -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="12" fill="#336791"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="22" font-weight="800" font-family="monospace">SQL</text></svg></div><div class="skill-name">JPA / SQL</div></div>
+    <!-- PHP -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><ellipse cx="64" cy="64" rx="62" ry="33" fill="#8892BF"/><path fill="#fff" d="M34 51.4h9.4l-2.6 13.4H49c3.8 0 6.6-.6 8.4-1.8 1.8-1.2 3.1-3.3 3.7-6.3.6-2.7.3-4.6-.9-5.8s-3.6-1.8-7.1-1.8H35.8zM36.7 76.6l5.2-26.4H31.3L24.7 84.6h10.6l2-10.2h7.4c2.4 0 4.1.4 5 1.2s1.1 2.3.6 4.6l-1.2 4.5h10.7l1.5-5.5c.7-3.1.3-5.3-1.2-6.7s-4.4-2-8.7-2H36.7zM84.2 55.4c-1.2 1.5-2.7 2.7-4.5 3.5a15 15 0 01-6 1.3h-5.2l1.8-9.4h5.4c2.4 0 4.1.4 5 1.3.9.9 1 2.5.4 4.4l-.9 4zm15.6-9.4c-1-1.7-2.6-3-4.8-3.8-2.1-.8-5.1-1.2-9-1.2H72.6L66 76.8h10.7l2.3-11.7h4.6c2.9 0 5.4-.3 7.3-1 2-.7 3.7-1.8 5.2-3.4 1.5-1.6 2.6-3.4 3.2-5.4.7-2.1.8-4.1.5-5.9z"/></svg></div><div class="skill-name">PHP 7–8</div></div>
+    <!-- Git -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#F34F29" d="M124.742 58.378L69.625 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.685 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679a9.673 9.673 0 01-13.683 0 9.677 9.677 0 01-2.105-10.521L68.574 47.933l-.002 34.341a9.708 9.708 0 012.559 1.828c3.778 3.777 3.778 9.898 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.785-3.778-9.906 0-13.683a9.65 9.65 0 013.167-2.11V47.333a9.581 9.581 0 01-3.167-2.105c-2.726-2.727-3.469-6.794-2.259-10.249L41.008 20.491 3.256 58.247a8.13 8.13 0 000 11.499l55.115 55.118c3.172 3.17 8.32 3.17 11.497 0l54.874-54.876a8.135 8.135 0 000-11.61z"/></svg></div><div class="skill-name">Git / SVN</div></div>
+    <!-- Jira -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#2684FF" d="M107.662 24H65.832a17.657 17.657 0 0117.644 17.644v41.83L100.02 66.92l19.286-19.286V36.338A12.338 12.338 0 00107.662 24z"/><path fill="#2684FF" d="M65.938 41.75H24.108a17.657 17.657 0 0117.644 17.644v41.83L58.296 84.67l19.286-19.286V54.088A12.338 12.338 0 0065.938 41.75z"/><path fill="#2684FF" d="M24.213 59.5H20.34A12.338 12.338 0 008 71.838V104h41.83V71.838A17.657 17.657 0 0024.213 59.5z"/></svg></div><div class="skill-name">Jira</div></div>
+    <!-- Python -->
+    <div class="skill-card"><div class="skill-icon"><svg viewBox="0 0 128 128"><path fill="#3776AB" d="M63.391 1.988c-4.222.02-8.252.379-11.8 1.007-10.45 1.846-12.346 5.71-12.346 12.837v9.411h24.693v3.137H29.977c-7.176 0-13.46 4.313-15.426 12.521-2.268 9.405-2.368 15.275 0 25.096 1.755 7.311 5.947 12.519 13.124 12.519h8.491V67.234c0-8.151 7.051-15.34 15.426-15.34h24.665c6.866 0 12.346-5.654 12.346-12.548V15.833c0-6.693-5.646-11.72-12.346-12.837-4.244-.706-8.645-1.027-12.866-1.008zM50.037 9.557c2.55 0 4.634 2.117 4.634 4.721 0 2.593-2.083 4.69-4.634 4.69-2.56 0-4.633-2.097-4.633-4.69-.001-2.604 2.073-4.721 4.633-4.721z"/><path fill="#FFC331" d="M91.682 28.38v10.966c0 8.5-7.208 15.655-15.426 15.655H51.591c-6.756 0-12.346 5.783-12.346 12.549v23.515c0 6.691 5.818 10.628 12.346 12.547 7.816 2.297 15.312 2.713 24.665 0 6.216-1.801 12.346-5.423 12.346-12.547v-9.412H63.938v-3.138h37.012c7.176 0 9.852-5.005 12.348-12.519 2.578-7.735 2.467-15.174 0-25.096-1.774-7.145-5.161-12.521-12.348-12.521H91.682zm-13.112 60.343c2.561 0 4.634 2.097 4.634 4.692 0 2.602-2.074 4.719-4.634 4.719-2.55 0-4.633-2.117-4.633-4.719 0-2.595 2.083-4.692 4.633-4.692z"/></svg></div><div class="skill-name">Python</div></div>
+  </div>
+</div>
+
+<!-- EXPERIÊNCIA -->
+<div class="section-wrap" id="experiencia">
+  <div class="section-tag reveal">// trajetória</div>
+  <h2 class="section-title reveal">Experiência profissional</h2>
+  <div class="divider reveal"></div>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-period">Ago 2021 · ~6 meses</div>
+      <div class="tl-title">Desenvolvedor Mobile & Backend</div>
+      <div class="tl-company">Controle da Mão</div>
+      <div class="tl-desc">App de gestão para restaurantes com integração iFood e maquininhas de pagamento. Responsável pelo aplicativo Android nativo e pelo app Vina em Ionic. Backend em Java 8.</div>
+      <div class="tags">
+        <span class="tag">Java 8</span><span class="tag">Android Nativo</span><span class="tag">Ionic</span><span class="tag">iFood API</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-period">2022 · ~6 meses</div>
+      <div class="tl-title">Dev Mobile — Projeto Coletor</div>
+      <div class="tl-company">Projeto interno</div>
+      <div class="tl-desc">Migração de coletores portáteis legados para Android nativo. App offline-first para contagem de produtos em notas fiscais, com sincronização ao reconectar. Responsável pela frente do projeto, do design ao desenvolvimento.</div>
+      <div class="tags">
+        <span class="tag">Android Nativo</span><span class="tag">Offline-first</span><span class="tag">Sincronização</span><span class="tag">REST APIs</span>
+      </div>
+    </div>
+
+    <div class="tl-item reveal">
+      <div class="tl-period">2022 – Jun 2026</div>
+      <div class="tl-title">Desenvolvedor Full Stack</div>
+      <div class="tl-company">Grupo Tracker — Rastreamento Veicular</div>
+      <div class="tl-desc">
+        <strong>Scott 1.0 → 2.0:</strong> Migração de Java 1.6 + JSF + JBoss para Java 17 + Spring Boot + Angular 17. Relatórios, reestruturação sistêmica e suporte a múltiplos equipamentos por OS.<br/><br/>
+        <strong>App Mobile:</strong> Android nativo migrado para offline-first com sincronização. Testes de equipamentos RF em bytes.<br/><br/>
+        <strong>Microserviços:</strong> Arquitetura para finalização de ordens de serviço. Docker + servidores Linux físicos.<br/><br/>
+        <strong>Integrações:</strong> APIs para seguradoras, WhatsApp, agenda virtual em React, trilogia comercial com e-mails.<br/><br/>
+        <strong>Outras:</strong> SVN → Git, bugs críticos em produção, Jasper Reports, PDFBox, Excel (Java), JPA + SQL nativo.
+      </div>
+      <div class="tags" style="margin-top:.8rem">
+        <span class="tag">Java 17/21</span><span class="tag">Spring Boot</span><span class="tag">Angular 17</span><span class="tag">React</span>
+        <span class="tag">Android</span><span class="tag">PHP 7/8</span><span class="tag">TypeScript</span><span class="tag">Docker</span>
+        <span class="tag">Oracle</span><span class="tag">PostgreSQL</span><span class="tag">Microserviços</span><span class="tag">Linux</span>
+        <span class="tag">JSF/JBoss</span><span class="tag">JPA</span><span class="tag">Jasper Reports</span><span class="tag">PDFBox</span><span class="tag">ESB</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJETOS -->
+<div class="section-wrap" id="projetos">
+  <div class="section-tag reveal">// cases</div>
+  <h2 class="section-title reveal">Projetos em destaque</h2>
+  <div class="divider reveal"></div>
+  <div class="projects-grid reveal">
+    <div class="project-card">
+      <div class="project-emoji">🏥</div>
+      <div class="project-title">Projeto Interno — Site Institucional</div>
+      <span class="proj-badge done">✓ Entregue</span>
+      <div class="project-desc">Website institucional para clínica na área da saúde. Design system completo, páginas dinâmicas e SEO otimizado.</div>
+      <div class="tags"><span class="tag">Next.js 14</span><span class="tag">Tailwind CSS</span><span class="tag">TypeScript</span></div>
+    </div>
+    <div class="project-card">
+      <div class="project-emoji">🚗</div>
+      <div class="project-title">Vag — Telemetria Automotiva com IA</div>
+      <span class="proj-badge wip">🔧 Em desenvolvimento</span>
+      <div class="project-desc">Plataforma de telemetria automotiva com IA generativa especializada na linha VW/MQB — Golf, Polo, Virtus, T-Cross, Tiguan e derivados.<br/><br/>
+      Além da telemetria, a plataforma expande para desbloqueio de funções ocultas, codificações e ativações em veículos Volkswagen, integrando o ecossistema de ferramentas como <strong>OBDeleven</strong>, <strong>VCDS</strong>, <strong>VCP</strong> e <strong>ODIS</strong> — usadas por entusiastas e oficinas para recursos como fechamento automático de vidros, ponteiros sweep, reconhecimento de placas, diagnóstico avançado e atualização de módulos.</div>
+      <div style="margin:.8rem 0 .4rem;font-size:.75rem;color:var(--accent2);font-weight:700;letter-spacing:.05em;">STACK TÉCNICO</div>
+      <div style="display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem;font-size:.8rem;color:var(--muted);">
+        <div><span style="color:var(--text);font-weight:600;">Backend:</span> Java 25 · Spring Boot 4.1 · Spring WebFlux</div>
+        <div><span style="color:var(--text);font-weight:600;">IA:</span> LangChain4j · OpenAI GPT-4o</div>
+        <div><span style="color:var(--text);font-weight:600;">Streaming:</span> Apache Kafka · WebSocket Reativo</div>
+        <div><span style="color:var(--text);font-weight:600;">Banco:</span> PostgreSQL 16 · InfluxDB 2.7 · Redis 7</div>
+        <div><span style="color:var(--text);font-weight:600;">Frontend:</span> Next.js 15 · React 19 · Apache ECharts</div>
+        <div><span style="color:var(--text);font-weight:600;">Infra:</span> Docker · Kubernetes · GitHub Actions</div>
+      </div>
+      <div class="tags">
+        <span class="tag">Java 25</span>
+        <span class="tag">Spring Boot 4.1</span>
+        <span class="tag">WebFlux</span>
+        <span class="tag">LangChain4j</span>
+        <span class="tag">GPT-4o</span>
+        <span class="tag">Kafka</span>
+        <span class="tag">Next.js 15</span>
+        <span class="tag">InfluxDB</span>
+        <span class="tag">Redis</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">VW MQB</span>
+        <span class="tag">Claude Code</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<div class="section-wrap" id="contato">
+  <div class="section-tag reveal">// contato</div>
+  <h2 class="section-title reveal">Vamos conversar</h2>
+  <div class="divider reveal"></div>
+  <div class="contact-box reveal">
+    <h3>Aberto a novos projetos 👋</h3>
+    <p>Tem uma ideia ou projeto em mente? Me chama que a gente conversa!</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/carlosho-dev/" target="_blank" class="social-btn">💼 LinkedIn</a>
+      <a href="https://github.com/Carlosho23" target="_blank" class="social-btn">🐙 GitHub Pessoal</a>
+      <a href="https://github.com/cOliveiraNextage" target="_blank" class="social-btn">🐙 GitHub Corporativo</a>
+      <a href="https://www.instagram.com/carlosho23/" target="_blank" class="social-btn">📷 Instagram</a>
+      <a href="mailto:carlosholiveira.dev@gmail.com" class="social-btn">✉️ E-mail</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Feito com 🔥 por <span>Carlosho</span> · 2026</p>
+</footer>
+
+<script>
+// CANVAS PARTICLES
+const canvas = document.getElementById('canvas-bg');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+class Particle {
+  constructor(){
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.r = Math.random()*1.5+.5;
+    this.vx = (Math.random()-.5)*.3; this.vy = (Math.random()-.5)*.3;
+    this.alpha = Math.random()*.6+.2;
+  }
+  update(){ this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>W)this.vx*=-1; if(this.y<0||this.y>H)this.vy*=-1; }
+  draw(){ ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2); ctx.fillStyle=`rgba(249,115,22,${this.alpha})`; ctx.fill(); }
+}
+
+for(let i=0;i<80;i++) particles.push(new Particle());
+
+function drawLines(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<120){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.strokeStyle=`rgba(249,115,22,${.15*(1-d/120)})`; ctx.lineWidth=.5; ctx.stroke(); }
+    }
+  }
+}
+
+function loop(){ ctx.clearRect(0,0,W,H); particles.forEach(p=>{p.update();p.draw();}); drawLines(); requestAnimationFrame(loop); }
+loop();
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{ document.getElementById('nav').classList.toggle('scrolled', scrollY>60); });
+
+// REVEAL ON SCROLL
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// COUNTER ANIMATION
+function animateCount(el, target){
+  let cur=0; const step=Math.ceil(target/40);
+  const iv=setInterval(()=>{ cur+=step; if(cur>=target){cur=target;clearInterval(iv);} el.textContent=cur+'+'; },40);
+}
+const counterObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target; animateCount(el, parseInt(el.dataset.target));
+      counterObs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>counterObs.observe(el));
+</script>
+</body>
+</html>

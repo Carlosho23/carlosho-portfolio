@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-16T22:30:00.000Z",
+  "title": "Design System: Carlosho — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Deep Void",
+        "canonical": "oklch(0.07 0 0)",
+        "tonalRamp": ["#050505", "#0d0d0d", "#1a1a1a", "#2a2a2a", "#3d3d3d", "#555555", "#7a7a7a", "#b0b0b0"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card Dark",
+        "canonical": "oklch(0.11 0.005 55)",
+        "tonalRamp": ["#080706", "#161412", "#242220", "#32302e", "#444240", "#585654", "#7a7876", "#aaa8a6"]
+      },
+      "surface-warm": {
+        "role": "neutral",
+        "displayName": "Warm Dark",
+        "canonical": "oklch(0.14 0.008 55)",
+        "tonalRamp": ["#0a0905", "#1e1a17", "#2c2824", "#3c3834", "#4e4a46", "#656260", "#878481", "#b5b3b0"]
+      },
+      "accent-ember": {
+        "role": "primary",
+        "displayName": "Ember Orange",
+        "canonical": "oklch(0.70 0.185 42)",
+        "tonalRamp": ["#2c0a00", "#5a1800", "#883000", "#b54c00", "#d96900", "#f97316", "#fba66a", "#fdd5b4"]
+      },
+      "accent-glow": {
+        "role": "secondary",
+        "displayName": "Glow Amber",
+        "canonical": "oklch(0.84 0.175 79)",
+        "tonalRamp": ["#3d1a00", "#6b3200", "#994c00", "#c46a00", "#e89210", "#fbbf24", "#fdd97a", "#fef5c2"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near-White Ink",
+        "canonical": "oklch(0.95 0.004 80)",
+        "tonalRamp": ["#1a1917", "#2e2d2b", "#454442", "#5f5e5c", "#7a7977", "#9e9d9b", "#c5c4c2", "#f1f0ee"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Warm Gray",
+        "canonical": "oklch(0.67 0.007 60)",
+        "tonalRamp": ["#1c1a18", "#2e2c2a", "#454340", "#5f5d5b", "#7a7876", "#a8a29e", "#c7c3bf", "#e0ddd9"]
+      },
+      "tag-text": {
+        "role": "secondary",
+        "displayName": "Tag Amber",
+        "canonical": "oklch(0.80 0.14 68)",
+        "tonalRamp": ["#3a1800", "#6a3000", "#9a4e00", "#c97200", "#e89800", "#fdba74", "#fdd8ae", "#fef1e0"]
+      },
+      "status-success": {
+        "role": "tertiary",
+        "displayName": "Success Green",
+        "canonical": "oklch(0.89 0.15 152)",
+        "tonalRamp": ["#012010", "#024020", "#046030", "#08a050", "#18c870", "#86efac", "#b8f7d0", "#e8fef2"]
+      },
+      "status-success-bg": {
+        "role": "tertiary",
+        "displayName": "Success Green — badge background tint",
+        "canonical": "#22c55e18"
+      },
+      "status-success-border": {
+        "role": "tertiary",
+        "displayName": "Success Green — badge border tint",
+        "canonical": "#22c55e33"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero heading only. One instance per page. Maximum authority."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings. Marks the page's major regions."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Primary descriptive copy. Max 65ch line length on wide viewports."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Metadata, period markers, inline context. Used sparingly. NOT an eyebrow above every section heading."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Technology and taxonomy chips only. The system's data language."
+      }
+    },
+    "shadows": [
+      { "name": "hover-glow-accent", "value": "0 8px 30px #f9731644", "purpose": "Primary button hover. Deep orange bloom." },
+      { "name": "hover-glow-soft", "value": "0 12px 30px #f9731622", "purpose": "Skill card hover. Gentle orange bloom on smaller surfaces." },
+      { "name": "hover-lift-dark", "value": "0 20px 40px rgba(0,0,0,0.44)", "purpose": "Project card hover. Structural dark lift shadow." },
+      { "name": "hover-lift-contact", "value": "0 8px 20px #f9731622", "purpose": "Social link button hover in contact section." },
+      { "name": "avatar-ring-glow", "value": "0 0 0 3px #f97316, 0 0 40px #f9731630", "purpose": "Static avatar frame. One of two permitted always-on glows." },
+      { "name": "timeline-dot-glow", "value": "0 0 10px #f97316", "purpose": "Static timeline dot. One of two permitted always-on glows." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "ease", "purpose": "Default for all hover transitions (0.2–0.25s)." },
+      { "name": "duration-hover", "value": "0.2s", "purpose": "Fast hover transitions: color, border, background." },
+      { "name": "duration-hover-md", "value": "0.25s", "purpose": "Card hover transitions: border, transform, shadow." },
+      { "name": "duration-reveal", "value": "0.7s", "purpose": "Scroll reveal animation duration." },
+      { "name": "anim-avatar-float", "value": "avatar-float 4s ease-in-out infinite", "purpose": "Avatar gentle float. Must pause under prefers-reduced-motion." },
+      { "name": "anim-spin-slow", "value": "spin-slow 12s linear infinite", "purpose": "Avatar dashed orbit ring rotation. Must pause under prefers-reduced-motion." },
+      { "name": "anim-pulse-dot", "value": "pulse-dot 1.5s infinite", "purpose": "Availability status pulsing dot. Must pause under prefers-reduced-motion." },
+      { "name": "anim-grow-line", "value": "grow-line 1.5s ease infinite", "purpose": "Scroll indicator growing line. Must pause under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "640px", "purpose": "Collapse nav links to compact, stack grid columns to 1, disable entrance animations." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The sole call-to-action in the system. Gradient background, dark text, lift on hover.",
+      "html": "<button class=\"ds-btn-primary\">Ver projetos</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 2rem; background: linear-gradient(135deg, #f97316, #fbbf24); color: #0d0d0d; font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; transition: transform 0.2s ease, box-shadow 0.2s ease; } .ds-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px #f9731644; } .ds-btn-primary:focus-visible { outline: 2px solid #f97316; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action. Transparent with ghost border; gains ember tint and accent border on hover.",
+      "html": "<button class=\"ds-btn-ghost\">Entrar em contato</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; padding: 0.8rem 2rem; background: transparent; color: #f1f0ee; font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 0.95rem; border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; cursor: pointer; text-decoration: none; transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease; } .ds-btn-ghost:hover { border-color: #f97316; background: rgba(249,115,22,0.063); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(249,115,22,0.133); } .ds-btn-ghost:focus-visible { outline: 2px solid #f97316; outline-offset: 3px; }"
+    },
+    {
+      "name": "Tech Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Technology/taxonomy chip. The system's primary data glyph. Pill shape, ember-tinted dark, warm amber text.",
+      "html": "<span class=\"ds-tag\">Spring Boot</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; padding: 0.18rem 0.55rem; background: rgba(249,115,22,0.082); color: #fdba74; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.68rem; font-weight: 400; border: 1px solid rgba(249,115,22,0.188); border-radius: 999px; cursor: default; transition: background 0.2s ease, transform 0.2s ease; } .ds-tag:hover { background: rgba(249,115,22,0.188); transform: scale(1.05); }"
+    },
+    {
+      "name": "Skill Card",
+      "kind": "card",
+      "refersTo": "skill-card",
+      "description": "Technology skill tile. Icon + label, hover lifts with orange glow on the icon.",
+      "html": "<div class=\"ds-skill-card\"><div class=\"ds-skill-card__icon\"><svg viewBox=\"0 0 42 42\" fill=\"none\"><circle cx=\"21\" cy=\"21\" r=\"5\" fill=\"#61DAFB\"/><ellipse cx=\"21\" cy=\"21\" rx=\"20\" ry=\"8\" stroke=\"#61DAFB\" stroke-width=\"2.5\" fill=\"none\"/><ellipse cx=\"21\" cy=\"21\" rx=\"20\" ry=\"8\" stroke=\"#61DAFB\" stroke-width=\"2.5\" fill=\"none\" transform=\"rotate(60 21 21)\"/><ellipse cx=\"21\" cy=\"21\" rx=\"20\" ry=\"8\" stroke=\"#61DAFB\" stroke-width=\"2.5\" fill=\"none\" transform=\"rotate(120 21 21)\"/></svg></div><span class=\"ds-skill-card__label\">React</span></div>",
+      "css": ".ds-skill-card { background: #161412; border: 1px solid rgba(255,255,255,0.07); border-radius: 12px; padding: 1.1rem 0.8rem; text-align: center; transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; cursor: default; } .ds-skill-card:hover { border-color: #f97316; transform: translateY(-6px) scale(1.04); box-shadow: 0 12px 30px rgba(249,115,22,0.133); } .ds-skill-card__icon { width: 42px; height: 42px; margin: 0 auto 0.5rem; display: flex; align-items: center; justify-content: center; transition: transform 0.2s ease, filter 0.2s ease; } .ds-skill-card:hover .ds-skill-card__icon { transform: scale(1.15); filter: drop-shadow(0 0 6px rgba(249,115,22,0.6)); } .ds-skill-card__label { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.72rem; color: #a8a29e; display: block; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Featured project surface. Gradient top-bar reveals on hover. Status badge, description, tag row.",
+      "html": "<div class=\"ds-project-card\"><span class=\"ds-project-card__emoji\">🚗</span><h3 class=\"ds-project-card__title\">Vag — Telemetria Automotiva</h3><span class=\"ds-project-card__status ds-status--wip\">🔧 Em desenvolvimento</span><p class=\"ds-project-card__desc\">Plataforma de telemetria automotiva com IA generativa especializada na linha VW/MQB.</p><div class=\"ds-project-card__tags\"><span class=\"ds-tag\">Java 25</span><span class=\"ds-tag\">Spring Boot</span><span class=\"ds-tag\">Next.js 15</span></div></div>",
+      "css": ".ds-project-card { position: relative; background: #161412; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; padding: 1.6rem; overflow: hidden; transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; } .ds-project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(135deg, #f97316, #fbbf24); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; } .ds-project-card:hover { border-color: #f97316; transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.44); } .ds-project-card:hover::before { transform: scaleX(1); } .ds-project-card__emoji { font-size: 2.2rem; display: block; margin-bottom: 1rem; } .ds-project-card__title { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 1.05rem; color: #f1f0ee; margin: 0 0 0.3rem; } .ds-status--wip { display: inline-block; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: 999px; margin-bottom: 0.6rem; background: rgba(249,115,22,0.094); color: #fdba74; border: 1px solid rgba(249,115,22,0.2); } .ds-status--done { display: inline-block; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.68rem; padding: 0.15rem 0.5rem; border-radius: 999px; margin-bottom: 0.6rem; background: rgba(34,197,94,0.094); color: #86efac; border: 1px solid rgba(34,197,94,0.2); } .ds-project-card__desc { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.88rem; color: #a8a29e; line-height: 1.65; margin: 0 0 1rem; } .ds-project-card__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; } .ds-tag { display: inline-flex; padding: 0.18rem 0.55rem; background: rgba(249,115,22,0.082); color: #fdba74; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.68rem; border: 1px solid rgba(249,115,22,0.188); border-radius: 999px; }"
+    },
+    {
+      "name": "Nav Logo",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Brand mark in the navbar. Solid Ember Orange — NOT gradient text (the gradient text in the live code is a violation to correct).",
+      "html": "<div class=\"ds-nav-logo\">&lt;Carlosho /&gt;</div>",
+      "css": ".ds-nav-logo { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 900; font-size: 1.2rem; color: #f97316; letter-spacing: -0.02em; cursor: pointer; }"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Navigation anchor. Muted at rest, gradient underline sweeps in on hover.",
+      "html": "<a href=\"#sobre\" class=\"ds-nav-link\">Sobre</a>",
+      "css": ".ds-nav-link { position: relative; padding-bottom: 2px; color: #a8a29e; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.88rem; text-decoration: none; transition: color 0.2s ease; } .ds-nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background: linear-gradient(135deg, #f97316, #fbbf24); transition: width 0.3s ease; } .ds-nav-link:hover { color: #f1f0ee; } .ds-nav-link:hover::after { width: 100%; } .ds-nav-link:focus-visible { outline: 2px solid #f97316; outline-offset: 4px; border-radius: 2px; color: #f1f0ee; }"
+    },
+    {
+      "name": "Timeline Item",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Career record entry. Glowing orange dot, gradient vertical line, amber company name, period in label style.",
+      "html": "<div class=\"ds-timeline-wrapper\"><div class=\"ds-timeline-line\"></div><div class=\"ds-timeline-item\"><div class=\"ds-timeline-item__dot\"></div><span class=\"ds-timeline-item__period\">2022 – Jun 2026</span><h4 class=\"ds-timeline-item__title\">Desenvolvedor Full Stack</h4><span class=\"ds-timeline-item__company\">Grupo Tracker</span><p class=\"ds-timeline-item__desc\">Migração de Java 1.6 + JSF + JBoss para Java 17 + Spring Boot + Angular 17. Microserviços, Docker, Linux.</p><div class=\"ds-timeline-item__tags\"><span class=\"ds-tl-tag\">Java 17</span><span class=\"ds-tl-tag\">Spring Boot</span><span class=\"ds-tl-tag\">Angular 17</span></div></div></div>",
+      "css": ".ds-timeline-wrapper { position: relative; padding: 0 0 2.5rem 2.5rem; } .ds-timeline-line { position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(to bottom, #f97316, transparent); } .ds-timeline-item { position: relative; } .ds-timeline-item__dot { position: absolute; left: -22px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #f97316; border: 3px solid #0d0d0d; box-shadow: 0 0 10px #f97316; transition: transform 0.25s ease; cursor: default; } .ds-timeline-item__dot:hover { transform: scale(1.4); } .ds-timeline-item__period { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.75rem; color: #f97316; letter-spacing: 0.05em; text-transform: uppercase; display: block; margin-bottom: 0.3rem; } .ds-timeline-item__title { font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 800; font-size: 1.05rem; color: #f1f0ee; margin: 0 0 0.15rem; } .ds-timeline-item__company { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.85rem; color: #fbbf24; display: block; margin-bottom: 0.6rem; } .ds-timeline-item__desc { font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.88rem; color: #a8a29e; line-height: 1.75; margin: 0 0 0.8rem; } .ds-timeline-item__tags { display: flex; flex-wrap: wrap; gap: 0.35rem; } .ds-tl-tag { display: inline-flex; padding: 0.18rem 0.55rem; background: rgba(249,115,22,0.082); color: #fdba74; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.68rem; border: 1px solid rgba(249,115,22,0.188); border-radius: 999px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Signal in the Dark",
+    "overview": "This system is built around a single, precise premise: one Ember Orange frequency cut through an absolute dark void. Everything that isn't the signal is the void. The accent is never decorative — it is informational. It marks what's live, what's active, what matters.\n\nThe voice is direct and unapologetic. No warm introductions, no persuasive copy, no gradient text trying to look dynamic. A developer with 5+ years of experience across Java, Spring Boot, Android, React, and infrastructure doesn't need to convince anyone of anything — the record speaks.\n\nDensity is high. Breathing room comes through dark-value contrast (card on void), not whitespace inflation. Motion is purposeful: it marks what's alive and what responds. Nothing moves for decorative reasons.",
+    "keyCharacteristics": [
+      "One accent color, absolute dark void",
+      "System sans at extreme weights (900) — no display type pairing",
+      "Elevation is earned: flat at rest, alive on contact",
+      "Motion signals aliveness, not decoration",
+      "Tags/chips are the brand's data language — small pill shapes in ember-tinted dark"
+    ],
+    "rules": [
+      {
+        "name": "The Signal Rule",
+        "body": "Ember Orange is used on ≤15% of any given surface. Its rarity is the signal. When orange appears everywhere, it becomes noise. Reserve it for what's live, active, or interactive.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gradient Contract",
+        "body": "linear-gradient(135deg, #f97316, #fbbf24) is the sole gradient. It appears on the primary button background and the accent line. It does NOT appear as a text fill. Gradient text is prohibited.",
+        "section": "colors"
+      },
+      {
+        "name": "The Void Discipline",
+        "body": "The dark tonal ramp (#0d0d0d → #161412 → #1e1a17) must remain near-monochromatic. Do not introduce warm or cool tints into neutral surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Weight Contrast Rule",
+        "body": "Hierarchy is built from 900 → 800 → 400 weight steps. Do not introduce 300 or 100 weights; they read as underdesigned on dark backgrounds.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Family Rule",
+        "body": "Do not introduce a display or serif typeface. The system sans at extreme weight is the voice. A second family would dilute the signal.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest. Shadows and glows appear only in response to state (hover, elevation, focus). A shadow on a resting card is noise.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Static Glow Rule",
+        "body": "The timeline dot and the avatar frame are the only elements with static (non-hover) glows. This deliberate exceptionalism makes those two elements feel alive without activating everything.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Ember Orange (#f97316) only on interactive elements, accent lines, and status markers. Rarity is the signal.",
+      "Do use the gradient (linear-gradient(135deg, #f97316, #fbbf24)) exclusively as a background on the primary button and the navbar logo. Nowhere else.",
+      "Do keep body text as Near-White Ink (#f1f0ee) on all dark surfaces.",
+      "Do use Warm Gray (#a8a29e) for secondary copy — readable at 4.5:1+ contrast.",
+      "Do render elevation through hover state only. Flat at rest, alive on contact.",
+      "Do use the three dark tones (#0d0d0d, #161412, #1e1a17) as the depth system. No additional neutrals.",
+      "Do keep tags/chips as pills (999px) in the ember-tint palette — they are the system's data language.",
+      "Do add @media (prefers-reduced-motion: reduce) to every continuous animation."
+    ],
+    "donts": [
+      "Don't use background-clip: text with a gradient fill on any text element. Gradient text is absolutely prohibited.",
+      "Don't add a small uppercase tracked eyebrow above every section heading. The // sobre mim / // habilidades pattern applied to every section is AI scaffolding, not brand voice.",
+      "Don't use the identical-card-grid pattern (same-sized cards, 28 items, no visual hierarchy). The Skills section should be redesigned to communicate depth, not breadth as a list.",
+      "Don't introduce warm tints, cream, sand, or off-white backgrounds.",
+      "Don't apply glassmorphism to cards or section containers. The navbar blur is the single deliberate exception.",
+      "Don't add shadows to elements at rest. The Flat-By-Default Rule is absolute.",
+      "Don't introduce a second typeface.",
+      "Don't make it look like a Bootstrap/Colorlib/ThemeForest template — same hero, same card grid, same color scheme.",
+      "Don't use numbered section markers (01 / 02 / 03) as scaffolding."
+    ]
+  }
+}
