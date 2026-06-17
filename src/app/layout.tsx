@@ -7,6 +7,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  icons: { icon: "/icon.svg" },
   title: "Carlosho | Full Stack Developer",
   description:
     "Portfólio de Carlosho — Full Stack Developer com +5 anos de experiência em Java, Spring Boot, Angular, React, Android e muito mais.",
