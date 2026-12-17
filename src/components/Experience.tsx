@@ -24,6 +24,20 @@ const items = [
     descHtml: `<strong>Scott 1.0 → 2.0:</strong> Migração de Java 1.6 + JSF + JBoss para Java 17 + Spring Boot + Angular 17. Relatórios, reestruturação sistêmica e suporte a múltiplos equipamentos por OS.<br/><br/><strong>App Mobile:</strong> Android nativo migrado para offline-first com sincronização. Testes de equipamentos RF em bytes.<br/><br/><strong>Microserviços:</strong> Arquitetura para finalização de ordens de serviço. Docker + servidores Linux físicos.<br/><br/><strong>Integrações:</strong> APIs para seguradoras, WhatsApp, agenda virtual em React, trilogia comercial com e-mails.<br/><br/><strong>Outras:</strong> SVN → Git, bugs críticos em produção, Jasper Reports, PDFBox, Excel (Java), JPA + SQL nativo.`,
     tags: ["Java 17/21","Spring Boot","Angular 17","React","Android","PHP 7/8","TypeScript","Docker","Oracle","PostgreSQL","Microserviços","Linux","JSF/JBoss","JPA","Jasper Reports","PDFBox","ESB"],
   },
+  {
+    period: "Mai 2026 – Dez 2026 · ~7 meses",
+    title: "Desenvolvedor Java",
+    company: "KLab (Koerich LAB) — Varejo & Fintech",
+    descHtml: `Laboratório de inovação do <strong>Grupo Koerich</strong> (maior varejista de SC, ~130 lojas, R$ 1 bi/ano) e da fintech <strong>Kredilig</strong> (CDC, empréstimo pessoal, cartão Koerich).<br/><br/><strong>ERP de varejo e financeira</strong> (kwscontrole): monólito Java 8 com EJB 2.x, Apache CXF (JAX-RS/WS), Spring, JBoss 4 e Tomcat 8.5. Módulos de PDV, caixa, crédito, SAC, NFC-e, integração com Serasa e SiTef. Contratos em JasperReports.<br/><br/><strong>Microsserviços de integração (~20 serviços):</strong> Spring Boot 2.0–2.2, Spring Cloud Finchley (Config Server, OpenFeign), OAuth2, Spring Data JPA, PostgreSQL. Integrações com seguradora, PIX Itaú, NF-e/MDF-e, TMS e marketplace. Deploy via <strong>Kubernetes + Argo CD</strong> (GitOps).<br/><br/><strong>Projetos de destaque:</strong><br/>• <strong>FIDC / CCB Digital:</strong> adequação da Cédula de Crédito Bancário digital para cessão a fundo FIDC. Novos cálculos financeiros em BigDecimal, cronograma de parcelas em JasperReports (subrelatório), validação ponta a ponta.<br/>• <strong>Health probes e OpenAPI:</strong> padronização de liveness/readiness em 20+ microsserviços (3 gerações de Spring Boot) compatíveis com Kubernetes. Deploy sem queda de requisições; Swagger/OpenAPI apontando para o API Gateway por ambiente via Config Server.`,
+    tags: ["Java 8","Spring Boot 2","Spring Cloud","OAuth2","Spring Data JPA","PostgreSQL","Kubernetes","Argo CD","JasperReports","EJB 2.x","JUnit 4","Mockito","Swagger/OpenAPI","GitLab","Jira"],
+  },
+  {
+    period: "Dez 2026 · Presente",
+    title: "Desenvolvedor Full Stack",
+    company: "Belenus — E-commerce HDT (Energia Solar)",
+    descHtml: `E-commerce da marca <strong>HDT</strong> voltado à distribuição de energia solar e materiais elétricos. Trabalho com arquitetura <strong>DDD</strong> em múltiplos microsserviços independentes em <strong>.NET 8 / C#</strong>.<br/><br/><strong>Integrações:</strong> ERP <strong>Microsoft Dynamics AX</strong> (pedidos, preço, estoque, frete), gateway <strong>Braspag</strong> + 3DS com múltiplos cartões, antifraude <strong>ClearSale</strong>, boleto/pix <strong>Bradesco</strong>, assinaturas <strong>DocuSign</strong> e notificações <strong>Firebase</strong>.<br/><br/><strong>Infraestrutura:</strong> <strong>GCP</strong> (GKE/Kubernetes, Cloud SQL, Cloud Storage, Cloud Armor). Mensageria assíncrona via <strong>RabbitMQ</strong>. Cache Redis com 48h para consultas Serpro/Serasa.`,
+    tags: ["C# / .NET 8","Angular","RabbitMQ","GCP","Kubernetes","SQL Server","Docker","Redis","EF Core","DDD","Microserviços","Braspag","ClearSale","Firebase","DocuSign","Hangfire","xUnit"],
+  },
 ];
 
 export default function Experience() {

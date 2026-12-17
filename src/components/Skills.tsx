@@ -11,6 +11,10 @@ const categories: Category[] = [
     label: "Backend",
     skills: [
       {
+        name: "C# / .NET 8",
+        svg: `<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#512BD4"/><text x="50%" y="40%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="13" font-weight="800" font-family="system-ui">.NET 8</text><text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="26" font-weight="900" font-family="monospace">C#</text></svg>`,
+      },
+      {
         name: "Java 8–21",
         svg: `<svg viewBox="0 0 128 128"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z"/><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 0-42.731 10.67-22.324 34.187z"/><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.386-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0 .002.359-.327.468-.617z"/><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.206 34.211c-20.08 15.862-4.583 24.916-.006 35.234-11.711-10.557-20.291-19.865-14.532-28.512C58.169 28.234 89.718 20.536 76.491 1.587z"/><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z"/></svg>`,
       },
@@ -27,6 +31,11 @@ const categories: Category[] = [
       {
         name: "JPA / SQL",
         svg: `<svg viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="12" fill="#336791"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="22" font-weight="800" font-family="monospace">SQL</text></svg>`,
+      },
+      {
+        name: "EF Core",
+        svg: `<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#1E7F3F"/><text x="50%" y="43%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="26" font-weight="800" font-family="monospace">EF</text><text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="13" font-weight="600" font-family="system-ui">Core</text></svg>`,
+        tier: "familiar",
       },
       { name: "Node.js", src: "/Node.js.svg", tier: "familiar" },
       {
@@ -76,15 +85,37 @@ const categories: Category[] = [
     skills: [
       { name: "PostgreSQL", src: "/PostgresSQL.svg" },
       { name: "Oracle DB", src: "/Oracle.svg" },
-      { name: "Redis", src: "/Redis.svg", tier: "familiar" },
+      { name: "Redis", src: "/Redis.svg" },
+      {
+        name: "SQL Server",
+        svg: `<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#CC2927"/><text x="50%" y="42%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="13" font-weight="800" font-family="system-ui">SQL</text><text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="12" font-weight="600" font-family="system-ui">Server</text></svg>`,
+      },
+    ],
+  },
+  {
+    id: "mensageria",
+    label: "Mensageria",
+    skills: [
+      {
+        name: "RabbitMQ",
+        svg: `<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#FF6600"/><rect x="20" y="12" width="26" height="44" rx="6" fill="white"/><rect x="82" y="12" width="26" height="44" rx="6" fill="white"/><rect x="16" y="46" width="96" height="68" rx="6" fill="white"/><rect x="76" y="62" width="16" height="16" rx="3" fill="#FF6600"/></svg>`,
+      },
     ],
   },
   {
     id: "devops",
-    label: "DevOps",
+    label: "DevOps / Cloud",
     skills: [
       { name: "Docker", src: "/Docker.svg" },
       { name: "Linux Server", src: "/Linux.svg" },
+      {
+        name: "GCP",
+        svg: `<svg viewBox="0 0 128 128"><rect width="128" height="128" rx="12" fill="#4285F4"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="white" font-size="22" font-weight="900" font-family="system-ui">GCP</text></svg>`,
+      },
+      {
+        name: "Kubernetes",
+        svg: `<svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="60" fill="#326CE5"/><circle cx="64" cy="64" r="13" fill="white"/><g stroke="white" stroke-width="7" stroke-linecap="round"><line x1="64" y1="12" x2="64" y2="51"/><line x1="64" y1="77" x2="64" y2="116"/><line x1="12" y1="64" x2="51" y2="64"/><line x1="77" y1="64" x2="116" y2="64"/><line x1="29" y1="29" x2="55" y2="55"/><line x1="73" y1="73" x2="99" y2="99"/><line x1="99" y1="29" x2="73" y2="55"/><line x1="55" y1="73" x2="29" y2="99"/></g></svg>`,
+      },
     ],
   },
   {
